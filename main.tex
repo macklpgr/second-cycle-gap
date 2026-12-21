@@ -1,0 +1,134 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm,top=27mm,bottom=28mm,headheight=15pt,headsep=6mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage{amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,microtype}
+\usepackage[unicode=true,colorlinks=true,bookmarksopen=true]{hyperref}
+\definecolor{ink}{HTML}{242424}
+\definecolor{grayhead}{HTML}{494949}
+\hypersetup{pdftitle={A square-root gap between the two longest cycles},pdfauthor={Mack Grenfell},linkcolor=ink,citecolor=ink,urlcolor=ink}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\color{grayhead}\small\itshape A square-root gap between the two longest cycles}
+\fancyhead[R]{\color{grayhead}\small\thepage}
+\fancypagestyle{first}{\fancyhf{}\fancyfoot[C]{\small\thepage}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\rank}{rank}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.25em}
+\widowpenalty=8000\clubpenalty=8000\raggedbottom
+\linespread{1.055}
+\begin{document}
+\thispagestyle{first}
+\begin{center}
+{\fontsize{23}{27}\selectfont A square-root gap between\\the two longest cycles\par}
+\vspace{10pt}Mack Grenfell\par
+\vspace{3pt}{\small 21 December 2026}
+\end{center}
+\begin{abstract}
+For every $r\ge2$ and $n\ge6r^2+19r$ we construct a simple graph of minimum degree three with a Hamilton cycle whose longest alternative has exactly $n-r$ vertices. This disproves Conjecture 4.1 of Girão, Kittipassorn and Narayanan. For $r\ge10$ and $n\ge6(r+1)^2+19(r+1)-1$ we can simultaneously require vertex connectivity three, girth five and uniqueness of the second-longest cycle. The proof uses a nine-vertex graph and a count of the edges used at a ring of junctions.
+\end{abstract}
+
+\section{The gap}
+For a graph $G$ with a designated Hamilton cycle $C$, put
+\[
+ g(G,C)=|V(G)|-\max\{|V(D)|:D\text{ is a cycle of }G,\ D\ne C\}.
+\]
+Cycles are simple, distinguished by undirected edge sets. Girão, Kittipassorn and Narayanan \cite[Conjecture 4.1]{gkn} asked whether an absolute constant bounds $g$ when the minimum degree is at least three. They proved $g=o(n)$ for $n$ vertices. Wang, Yang, Yu and Zheng \cite{wang} give an upper bound of order $n^{2/3}$. Wind \cite{wind} constructs graphs with gap two, including examples with connectivity three and girth five. Zhan \cite{zhan} uses cyclic transfers to exclude an interval of cycle lengths in graphs allowing more than one Hamilton cycle. Here the local exit rule controls Hamilton cycles themselves.
+
+\begin{theorem}\label{gap}
+For every integer $r\ge2$ and every $n\ge6r^2+19r$, a simple graph on $n$ vertices of minimum degree three has a Hamilton cycle $C$ with $g(G,C)=r$.
+\end{theorem}
+\begin{theorem}\label{strong}
+For $r\ge10$ and $n\ge6(r+1)^2+19(r+1)-1$, the graph can have vertex connectivity three and girth five, with exactly one cycle of length $n-r$.
+\end{theorem}
+
+Thus for every sufficiently large order both longest cycles can be unique in their respective lengths and separated by $(1/\sqrt6-o(1))\sqrt n$. The junctions have unbounded degree. The question of the optimal order of the gap remains.
+
+\section{Two kinds of exit}
+Take the path $0,1,\ldots,8$ and add chords
+\[
+ 06,\quad14,\quad25,\quad38,\quad47,
+\]
+where $ij$ denotes the edge with ends $i,j$. Mark $23,45,78$ and replace each marked edge by a chain with a positive number of new internal vertices, called ports. Write $A$ for this piece and $P$ for the subdivided original path. The entrance is $0$, the ordinary exit is $8$ and the alternative exits are the ports.
+
+\begin{lemma}\label{piece}
+If every chain has at least $r$ ports, the only path from $0$ to $8$ in $A$ missing fewer than $r$ vertices is $P$. For any positive chain lengths in ports, a path from $0$ to port $j$ of a chain with $m$ ports misses at least $\min(j,m+1-j)$ vertices, numbering from either end starting at one.
+\end{lemma}
+\begin{proof}
+A path as in the first assertion must meet all three chain interiors and hence traverse them completely, since ports have degree two in $A$. Suppress them. The end $8$ uses $78$, excluding $38$, so $34$ is forced. The segment $2345$ excludes $25$ by acyclicity. Thus $12$ and $56$ are forced. Vertex $4$ is saturated, excluding $14,47$. This forces $01$ and $67$, as required.
+
+For the second assertion the terminal chain is used in a single final run starting at an old endpoint. A second run would have to end in the interior, which is impossible. Hence at least $\min(j,m+1-j)-1$ ports of this chain are missed. We claim a vertex outside that interior is also missing. Otherwise delete the final run and suppress the other two chains. The result would be a spanning core path from $0$ to an endpoint $h$ of the missing mark using the two other marks.
+
+The following table gives all subgraphs of the core satisfying these edge constraints and the path degrees. Strings denote successive vertices. Every feasible row is disconnected.
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+Missing mark & $h$ & Path from $0$ & Separate cycle\\\midrule
+23&2&012&3456783\\
+23&3&06783&12541\\
+45&4&014&2387652\\
+45&5&065&1238741\\
+78&7&\multicolumn{2}{c}{infeasible}\\
+78&8&01238&45674\\\bottomrule
+\end{tabular}
+\end{center}
+To check the table, remove the three marks. What remains consists of paths $106,1256,1476$ and a tail $438$. Subtract one from the required degree at both ends of each retained mark. Work back along the tail from $8$. Choose one of the two edges at $0$ and choose whether to use $12$. This determines $14$ by the required degree at $1$ and then every remaining edge along the paths to $6$. Reject nonbinary choices and incorrect degree at $6$. In particular when $78$ is missing and $h=7$, vertex $8$ cannot have degree two.
+\end{proof}
+
+\section{Counting at junctions}
+Use $t\ge2$ junctions $q_i$ with subscripts modulo $t$. For each $i$ place two fresh copies of $A$ between $q_i$ and $q_{i+1}$ and join their entrances by one edge. Assign the first to $q_i$ and the second to $q_{i+1}$. In every copy assigned to $q_k$ join $8$ to $q_k$ and each port to $q_{k+d}$, where the positive shift $d<t$ may depend on the port. Require
+\[
+ d\le\min(j,m+1-j)
+\]
+at port $j$ of an $m$-port chain. These are all the edges. The paths $P$, the entrance joins and the ordinary exits give a Hamilton cycle $C$. There are no loops or repeated edges. Each old vertex has a chord, every port has degree three, and in the constructions below each junction receives at least one port edge in addition to its two ordinary edges.
+
+\begin{lemma}\label{ring}
+Any cycle meeting every copy traverses each in a single path from $0$ to an exit. If any exit is a port, at least $t$ vertices are missed.
+\end{lemma}
+\begin{proof}
+The cycle meets the exterior of each copy too, so crosses its boundary at least twice. Only the entrance join avoids the junctions. Each of the $2t$ copies therefore uses at least one edge to a junction. The junctions have total capacity $2t$. Equality forces every junction to be visited, each copy to use just one junction edge and every entrance join to be used. Two crossings give one path per copy.
+
+Give ordinary exits shift zero. Twice each index occurs among the assigned junctions and twice each occurs among the actual exits. Subtracting the sums of these indices modulo $t$ shows that the total shift is divisible by $t$. A positive total costs at least $t$ distinct omissions by Lemma~\ref{piece}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{gap}]
+Take $t=r$, with $r$ ports per chain and all shifts one. This gives $r+2r(9+3r)$ vertices. Put any extra vertices on one $23$ chain as additional ports. A cycle missing fewer than $r$ vertices meets every copy, so by the two lemmas it is $C$. In any one copy replace $P$ by
+\[
+ 0,1,4,3,2,5,6,7,8,
+\]
+expanding $32$ and $78$. Exactly the $r$ ports on $45$ are missed.
+\end{proof}
+
+\section{Separating the two longest cycles}
+\begin{proof}[Proof of Theorem~\ref{strong}]
+Take $t=r+1$. Give every chain $t$ ports except for one distinguished $45$ chain with $r$ ports. This gives $6t^2+19t-1$ vertices. Again put any excess on one $23$ chain. For each chain independently let $a_j=\min(j,m+1-j)$. Use shifts $1+((a_j-1)\bmod 3)$, except at $\lfloor m/2\rfloor,\lfloor m/2\rfloor+1$, where we use $4,5$ respectively. Since $m\ge10$, all shifts satisfy the required bound. Every three consecutive shifts are distinct, since the two exceptional positions separate the two periodic parts. Shifts one and two occur on each chain.
+
+A cycle missing at most $r$ vertices meets every copy and has no positive shift by Lemma~\ref{ring}. Unless it is $C$, the proof of Lemma~\ref{piece} forces it to skip a whole chain. Only the distinguished chain can be missed, leaving no other omissions. Suppressing the intact chains, $78$ forces $34$ as before. Since $45$ is missing, $5$ forces $25,56$ and $2$ excludes $12$. Vertex $1$ forces $01,14$, and $7$ now forces $67$. This is exactly the replacement path above.
+
+\paragraph{Girth.} The three paths between $1$ and $6$ give a shortest cycle of length five in the core with the marks removed. A cycle avoiding the junctions stays inside one copy since the entrance joins are bridges after deleting the junctions. Using a whole chain costs more than five edges. Two neighbours of a fixed junction have distance at least three away from the junctions. Within a chain this follows from the shifts. Distinct chains have disjoint old endpoints, and the ordinary exit shares no junction with a port of its copy. Going between copies uses a join at the entrances. Finally no nonjunction vertex sees two junctions. These facts exclude triangles and squares.
+
+\paragraph{Connectivity.} Two chords cross if their ends alternate on $C$. Within a copy, $06$ crosses $38,47$ and $38$ crosses $14,25$. Every port lies strictly between the ends of a local chord in the order of the piece. Its junction lies outside the piece. Thus every port chord crosses a local chord. The copies assigned to $q_i$ occur immediately before and after it. A shift-two chord from either crosses every shift-two chord from the copies assigned to $q_{i+1}$: the two ports are followed in cyclic order by $q_{i+2},q_{i+3}$. Hence the crossing graph is connected.
+
+As in Wind \cite[Section 6]{wind}, deletion of two separating vertices would leave two nonempty open arcs of $C$ with no edge between them. Each arc has a chord incident to it by minimum degree. Chords on opposite closed arcs cannot cross, and a chord between the deleted vertices would cross nothing. This contradicts connectivity of the crossing graph. A single deletion leaves a spanning path. Degree-three vertices give the matching upper bound on connectivity.
+\end{proof}
+
+\paragraph{Verification.} The proof above uses no computer search. The accompanying Lean development checks the local incidence implications and the ring count in the unit-shift construction. Translating a graph cycle into those incidences, the equality witness and the variable-shift construction are written arguments.
+
+\paragraph{Provenance.} The research and exposition were primarily generated by AI. The checks described here are computational or model-based. No human verification, complete formal proof certification or peer review is claimed.
+
+The \href{https://github.com/macklpgr/second-cycle-gap/tree/v1}{versioned supplement} contains the code, auxiliary Lean proofs and reproduction instructions.
+
+\begin{thebibliography}{9}
+\bibitem{gkn} A. Girão, T. Kittipassorn and B. Narayanan, \href{https://arxiv.org/abs/1709.04895}{Long cycles in Hamiltonian graphs}, arXiv:1709.04895.
+\bibitem{wang} X. Wang, J. Yang, G. Yu and R. Zheng, \href{https://arxiv.org/abs/2607.01738}{A note on long nontrivial cycle in Hamiltonian graphs}, arXiv:2607.01738.
+\bibitem{wind} D. K. Wind, \href{https://arxiv.org/abs/2612.25268}{Counterexamples to Thomassen's conjecture on Hamiltonian edge deletion and contraction}, arXiv:2612.25268.
+\bibitem{zhan} X. Zhan, \href{https://arxiv.org/abs/2609.05468}{Hamiltonian graphs with prescribed minimum degree and no near-spanning cycles}, arXiv:2609.05468.
+\end{thebibliography}
+\end{document}

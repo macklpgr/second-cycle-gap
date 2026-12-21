@@ -1,0 +1,4 @@
+'GKN.Chain.splitEnd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKN.Half.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKN.Half.switched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKN.ring' depends on axioms: [propext, Classical.choice, Quot.sound]
