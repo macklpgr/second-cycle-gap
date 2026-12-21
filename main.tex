@@ -29,10 +29,10 @@
 \begin{center}
 {\fontsize{23}{27}\selectfont A square-root gap between\\the two longest cycles\par}
 \vspace{10pt}Mack Grenfell\par
-\vspace{3pt}{\small 21 December 2026}
+\vspace{3pt}{\small 21 December 2026 \quad Version 2}
 \end{center}
 \begin{abstract}
-For every $r\ge2$ and $n\ge6r^2+19r$ we construct a simple graph of minimum degree three with a Hamilton cycle whose longest alternative has exactly $n-r$ vertices. This disproves Conjecture 4.1 of Girão, Kittipassorn and Narayanan. For $r\ge10$ and $n\ge6(r+1)^2+19(r+1)-1$ we can simultaneously require vertex connectivity three, girth five and uniqueness of the second-longest cycle. The proof uses a nine-vertex graph and a count of the edges used at a ring of junctions.
+For every integer $r\ge2$ and $n\ge\max\{45,(r+1)(3r+8)\}$ we construct a simple $3$-connected graph on $n$ vertices with a Hamilton cycle whose longest alternative has exactly $n-r$ vertices. This disproves Conjecture 4.1 of Girão, Kittipassorn and Narayanan. Both longest cycles can be unique at their respective lengths when $n\ge(r+2)(3r+11)-1$. At a larger threshold we also obtain girth five. We retain uniqueness, connectivity three and girth five with all degrees three or four, obtaining a gap of order at least $\log n/\log\log n$ along an infinite sequence. A separate family with degrees three and four retains uniqueness and connectivity three while the girth is asymptotic to $\log_2 n$ and the gap is $(\log n)^{1-o(1)}$.
 \end{abstract}
 
 \section{The gap}
@@ -43,13 +43,20 @@ For a graph $G$ with a designated Hamilton cycle $C$, put
 Cycles are simple, distinguished by undirected edge sets. Girão, Kittipassorn and Narayanan \cite[Conjecture 4.1]{gkn} asked whether an absolute constant bounds $g$ when the minimum degree is at least three. They proved $g=o(n)$ for $n$ vertices. Wang, Yang, Yu and Zheng \cite{wang} give an upper bound of order $n^{2/3}$. Wind \cite{wind} constructs graphs with gap two, including examples with connectivity three and girth five. Zhan \cite{zhan} uses cyclic transfers to exclude an interval of cycle lengths in graphs allowing more than one Hamilton cycle. Here the local exit rule controls Hamilton cycles themselves.
 
 \begin{theorem}\label{gap}
-For every integer $r\ge2$ and every $n\ge6r^2+19r$, a simple graph on $n$ vertices of minimum degree three has a Hamilton cycle $C$ with $g(G,C)=r$.
+Let $r\ge2$ be an integer. For every $n\ge\max\{45,(r+1)(3r+8)\}$ there is a simple graph on $n$ vertices of minimum degree and vertex connectivity three with a Hamilton cycle $C$ and $g(G,C)=r$. For $n\ge(r+2)(3r+11)-1$ we can in addition require exactly one cycle of length $n-r$.
 \end{theorem}
 \begin{theorem}\label{strong}
-For $r\ge10$ and $n\ge6(r+1)^2+19(r+1)-1$, the graph can have vertex connectivity three and girth five, with exactly one cycle of length $n-r$.
+The uniqueness conclusion of Theorem~\ref{gap} also holds with girth five for every $n\ge N_r$, where
+\[
+ N_r=(r+1)(6r+19)-1\quad(r\ge9),\qquad
+ (N_2,\ldots,N_8)=(154,258,314,391,512,609,620).
+\]
+\end{theorem}
+\begin{theorem}\label{degree}
+For each $r\ge2$ there is a simple $3$-connected graph of girth five with every degree three or four, with a Hamilton cycle $C$, gap $r$ and exactly one cycle of length $n-r$. Its order $n$ satisfies $\log n=O(r\log r)$.
 \end{theorem}
 
-Thus for every sufficiently large order both longest cycles can be unique in their respective lengths and separated by $(1/\sqrt6-o(1))\sqrt n$. The junctions have unbounded degree. The question of the optimal order of the gap remains.
+Thus for every sufficiently large order both longest cycles can be unique in their respective lengths and separated by $(1/\sqrt3-o(1))\sqrt n$. The junctions in the first two constructions have large degree. The bounded-degree construction of Section~\ref{bounded} distributes the extra edges among groups of vertices, giving an unbounded gap even at maximum degree four.
 
 \section{Two kinds of exit}
 Take the path $0,1,\ldots,8$ and add chords
@@ -82,48 +89,298 @@ Missing mark & $h$ & Path from $0$ & Separate cycle\\\midrule
 To check the table, remove the three marks. What remains consists of paths $106,1256,1476$ and a tail $438$. Subtract one from the required degree at both ends of each retained mark. Work back along the tail from $8$. Choose one of the two edges at $0$ and choose whether to use $12$. This determines $14$ by the required degree at $1$ and then every remaining edge along the paths to $6$. Reject nonbinary choices and incorrect degree at $6$. In particular when $78$ is missing and $h=7$, vertex $8$ cannot have degree two.
 \end{proof}
 
-\section{Counting at junctions}
-Use $t\ge2$ junctions $q_i$ with subscripts modulo $t$. For each $i$ place two fresh copies of $A$ between $q_i$ and $q_{i+1}$ and join their entrances by one edge. Assign the first to $q_i$ and the second to $q_{i+1}$. In every copy assigned to $q_k$ join $8$ to $q_k$ and each port to $q_{k+d}$, where the positive shift $d<t$ may depend on the port. Require
+\begin{lemma}\label{sharp}
+Let $R\ge2$. Suppose the numbers of ports on $23,45,78$ are $a,b,c$ respectively, where
 \[
- d\le\min(j,m+1-j)
+ a\ge\max(1,R-2),\qquad b\ge R-1,\qquad c\ge R-1.
 \]
-at port $j$ of an $m$-port chain. These are all the edges. The paths $P$, the entrance joins and the ordinary exits give a Hamilton cycle $C$. There are no loops or repeated edges. Each old vertex has a chord, every port has degree three, and in the constructions below each junction receives at least one port edge in addition to its two ordinary edges.
-
-\begin{lemma}\label{ring}
-Any cycle meeting every copy traverses each in a single path from $0$ to an exit. If any exit is a port, at least $t$ vertices are missed.
-\end{lemma}
-\begin{proof}
-The cycle meets the exterior of each copy too, so crosses its boundary at least twice. Only the entrance join avoids the junctions. Each of the $2t$ copies therefore uses at least one edge to a junction. The junctions have total capacity $2t$. Equality forces every junction to be visited, each copy to use just one junction edge and every entrance join to be used. Two crossings give one path per copy.
-
-Give ordinary exits shift zero. Twice each index occurs among the assigned junctions and twice each occurs among the actual exits. Subtracting the sums of these indices modulo $t$ shows that the total shift is divisible by $t$. A positive total costs at least $t$ distinct omissions by Lemma~\ref{piece}.
-\end{proof}
-
-\begin{proof}[Proof of Theorem~\ref{gap}]
-Take $t=r$, with $r$ ports per chain and all shifts one. This gives $r+2r(9+3r)$ vertices. Put any extra vertices on one $23$ chain as additional ports. A cycle missing fewer than $r$ vertices meets every copy, so by the two lemmas it is $C$. In any one copy replace $P$ by
+A path from $0$ to $8$ missing fewer than $R$ vertices is $P$, with just one possible exception. If $b=R-1$ it can instead follow
 \[
  0,1,4,3,2,5,6,7,8,
 \]
-expanding $32$ and $78$. Exactly the $r$ ports on $45$ are missed.
+expanding $32$ and $78$. This path loses exactly the $b$ ports on $45$.
+\end{lemma}
+\begin{proof}
+Such a path can omit at most one chain, since any two contain at least $R$ ports between them. If none is omitted the first argument of Lemma~\ref{piece} applies.
+
+If only $23$ is omitted, $78$ excludes $38$ so $3$ is absent. Suppose every other old vertex is present. Then $2$ forces $12,25$, so $5$ excludes $56$. This forces $06,67$ and excludes $01$. Now $1$ forces $14$, giving the separate cycle $12541$. Hence at least two old vertices are lost. If only $78$ is omitted then at least one old vertex is lost by the last row of the table. Either case costs at least $R$.
+
+If only $45$ is omitted, we need $b=R-1$ and all the old vertices. The last edge $78$ forces $34$ as before. Vertex $5$ needs $25,56$, so $2$ excludes $12$. Vertex $1$ needs $01,14$, and $7$ now forces $67$. This gives precisely the displayed path.
 \end{proof}
 
-\section{Separating the two longest cycles}
+\begin{lemma}\label{crossing}
+Suppose a simple graph of minimum degree three has a Hamilton cycle $C$. Form the graph on its chords by joining two whose ends alternate on $C$. If this crossing graph is connected then the original graph is $3$-connected.
+\end{lemma}
+\begin{proof}
+As in Wind \cite[Section 6]{wind}, deleting two separating vertices leaves two nonempty open arcs of $C$ with no edge between them. Each arc has a chord incident to its interior by minimum degree. Chords on opposite closed arcs cannot cross, and a chord between the deleted vertices would cross nothing. This contradicts connectivity of the crossing graph. A single deletion leaves a spanning path.
+\end{proof}
+
+Within each copy, $06$ crosses $38,47$ and $38$ crosses $14,25$. Every port is strictly between the ends of $06$ or $38$ in the order of $P$. Thus a chord joining a port to the exterior crosses a local chord.
+
+\section{One copy between junctions}
+\begin{proof}[Proof of Theorem~\ref{gap}]
+For the first claim put $R=r$, and for the uniqueness claim put $R=r+1$. Take $t=R+1$ independent junctions $q_i$ indexed modulo $t$. Block $i$ consists of a new vertex $u_i$ joined to $0$ of a copy $A_i$ of $A$. Join $u_i$ to $q_i,q_{i+1}$, vertex $8$ to $q_{i+1}$, and every port of $A_i$ to $q_{i+2}$. The prescribed cycle goes from $q_i$ through $u_i$ and $P$ to $q_{i+1}$ in every block. Every vertex has degree at least three.
+
+Give the chains $\max(1,R-2),R,R-1$ ports respectively. In the uniqueness construction shorten just one $45$ chain to $r$ ports. With the junctions included the order is $t(3R+8)$ for $R\ge3$, minus one if we shortened a chain. For $R=2$ it is $45$. Put any excess vertices on another $45$ chain, leaving one with $r$ ports. The alternative of Lemma~\ref{sharp} attains loss $r$.
+
+Consider a cycle missing fewer than $R$ vertices. It meets every $A_i$. Each block needs at least two edges to the junctions, whose total capacity is $2t$. Thus each block is traversed as one path, and all junctions are used. Its two junctions must differ or this traversal would already close the cycle. Contracting the paths gives a connected cycle on the junctions.
+
+The three possible pairs of ends are recorded by two bits. Each bit tells whether the corresponding index in $i,i+1$ moved forward by one.
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+Bits & Indices & Reason for the loss\\\midrule
+$00$ & $i,i+1$ & Ordinary $0$--$8$ traversal\\
+$01$ & $i,i+2$ & Path from $0$ to a port\\
+$11$ & $i+1,i+2$ & Omission of $u_i$ or path from $0$ to a port\\\bottomrule
+\end{tabular}
+\end{center}
+Indeed if $u_i$ is present it must be used with $0$, since the traversal meets $A_i$. If absent, both ends must come from $A_i$. Each block of type $01$ or $11$ therefore loses at least one vertex by Lemma~\ref{piece}.
+
+Let $f_i$ be the first bit of block $i$ plus the second of block $i-1$. The degree at $q_i$ is $2-f_i+f_{i-1}$, so $f_i$ is constant. A constant two costs at least $t$ vertices. For a constant one, every $00$ is immediately followed by $11$ and conversely every $11$ immediately follows $00$. For each $11$ block $i$, mark the boundary between $q_i$ and $q_{i+1}$. No projected edge crosses this boundary on its specified forward arc of length one or two. The only candidates are the edges of $i-1$ and $i$, but the first ends at $q_i$ and the second starts at $q_{i+1}$. Two such boundaries would disconnect the projection. Hence at most one block is $00$ and at least $t-1=R$ vertices are lost, again impossible.
+
+Thus the constant is zero. All blocks are ordinary, and Lemma~\ref{sharp} leaves only the prescribed path and, in the uniqueness construction, the single shortened alternative.
+
+Finally $u_iq_{i+1}$ crosses the port chords from $A_i$. Every such port chord crosses every port chord from $A_{i+1}$, since the two ports are followed in cyclic order by $q_{i+2},q_{i+3}$, including for $t=3$. Together with the local crossings this connects the crossing graph. Lemma~\ref{crossing} proves the claim, with equality since there are vertices of degree three.
+\end{proof}
+
+\section{Two copies between junctions}
+Use $t\ge2$ junctions $q_i$ with subscripts modulo $t$. Place two fresh copies of $A$ between $q_i$ and $q_{i+1}$ and join their entrances by one edge. Assign the first to $q_i$ and the second to $q_{i+1}$. In every copy assigned to $q_k$ join $8$ to $q_k$ and each port to $q_{k+d}$. The positive shift $d<t$ may depend on the port. For some $\lambda\ge1$ require
+\[
+ d\le\lambda\min(j,m+1-j)
+\]
+at port $j$ of an $m$-port chain. The paths $P$, the entrance joins and the ordinary exits give a Hamilton cycle $C$. Each junction receives a port edge in the constructions below. All other vertices have degree three or four.
+
+\begin{lemma}\label{ring}
+Any cycle meeting every copy traverses each in a single path from $0$ to an exit. If any exit is a port, at least $t/\lambda$ vertices are missed.
+\end{lemma}
+\begin{proof}
+The cycle crosses the boundary of each copy at least twice. Only the entrance join avoids the junctions. Each of the $2t$ copies therefore uses at least one edge to a junction. The junctions have total capacity $2t$. Equality forces every junction to be visited, each copy to use just one junction edge and every entrance join to be used. Two crossings give one path per copy.
+
+Give ordinary exits shift zero. Twice each index occurs among the assigned junctions and twice each occurs among the actual exits. Subtracting the sums of these indices modulo $t$ shows that the total shift is divisible by $t$. By Lemma~\ref{piece} the loss in each copy is at least its shift divided by $\lambda$. The losses are disjoint, proving the assertion.
+\end{proof}
+
+For $t\ge3$, if each copy has a shift-one chord then the graph is $3$-connected. Indeed, write $L_i,R_i$ for the copies just before and just after $q_i$ along $C$. A shift-one chord from either crosses a shift-one chord from $L_{i+1}$. The two ports occur in this order, followed by $q_{i+1}$ and $q_{i+2}$. This connects the local crossing graphs round the ring and Lemma~\ref{crossing} applies.
+
+\begin{corollary}\label{uniform}
+For every $t\ge r\ge2$ the construction with $r$ ports per chain and all shifts one gives gap $r$ on $t(6r+19)$ vertices with maximum degree $6r+2$. It has connectivity three for $t\ge3$.
+\end{corollary}
+\begin{proof}
+Every cycle missing fewer than $r$ vertices meets all copies, so Lemmas~\ref{ring} and~\ref{piece} force $C$. The alternative of Lemma~\ref{sharp} loses $r$. Each junction gets the port edges of two copies besides its two ordinary edges.
+\end{proof}
+
+In particular a fixed gap occurs at infinitely many orders with the same maximum degree. With $t=r+1$, $t$ ports per chain except for one $45$ chain with $r$, and all shifts one, the same argument with Lemma~\ref{sharp} gives a unique alternative of loss $r$ and connectivity three for all $r\ge2$. Both unit-shift constructions allow arbitrary padding of an undistinguished chain, with a corresponding increase in one junction degree.
+
 \begin{proof}[Proof of Theorem~\ref{strong}]
-Take $t=r+1$. Give every chain $t$ ports except for one distinguished $45$ chain with $r$ ports. This gives $6t^2+19t-1$ vertices. Again put any excess on one $23$ chain. For each chain independently let $a_j=\min(j,m+1-j)$. Use shifts $1+((a_j-1)\bmod 3)$, except at $\lfloor m/2\rfloor,\lfloor m/2\rfloor+1$, where we use $4,5$ respectively. Since $m\ge10$, all shifts satisfy the required bound. Every three consecutive shifts are distinct, since the two exceptional positions separate the two periodic parts. Shifts one and two occur on each chain.
+Set $R=r+1$ and $t=\lfloor\lambda r\rfloor+1$. Choose the port counts $a,r+1,r$ on $23,45,78$ respectively, except for one $45$ chain shortened to $r$. The following parameters give $t(2a+4r+21)-1=N_r$ vertices.
+\begin{center}
+\begin{tabular}{c|ccccccc}
+\toprule
+$r$ & $2,3$ & $4$ & $5$ & $6$ & $7$ & $8$ & $\ge9$\\\midrule
+$\lambda$ & $2$ & $3/2$ & $3/2$ & $4/3$ & $4/3$ & $1$ & $1$\\
+$a$ & $r-1$ & $4$ & $4$ & $6$ & $6$ & $8$ & $r-1$\\\bottomrule
+\end{tabular}
+\end{center}
+Put any excess on another $45$ chain. Since $t>\lambda r$, Lemma~\ref{ring} excludes all port exits through loss $r$. Lemma~\ref{sharp} now gives precisely $C$ and the one alternative at loss $r$.
 
-A cycle missing at most $r$ vertices meets every copy and has no positive shift by Lemma~\ref{ring}. Unless it is $C$, the proof of Lemma~\ref{piece} forces it to skip a whole chain. Only the distinguished chain can be missed, leaving no other omissions. Suppressing the intact chains, $78$ forces $34$ as before. Since $45$ is missing, $5$ forces $25,56$ and $2$ excludes $12$. Vertex $1$ forces $01,14$, and $7$ now forces $67$. This is exactly the replacement path above.
+We choose the shifts on each $m$-port chain as follows. For $\lambda=2$ take the first $m$ terms of the repeating string $123$, starting at $2$ instead of $1$ when $3\mid m$. Both end values are at most two. Otherwise use the following strings for $m\le8$.
+\begin{center}
+\begin{tabular}{c|ccccc}
+\toprule
+$m$ & $4$ & $5$ & $6$ & $7$ & $8$\\\midrule
+Shifts & $1231$ & $12431$ & $123421$ & $1235421$ & $12314321$\\\bottomrule
+\end{tabular}
+\end{center}
+The largest ratios of a shift to the distance from the nearer end, counting from one, are respectively $3/2,3/2,4/3,4/3,1$. For $m\ge9$ and $\lambda<2$ put $a_j=\min(j,m+1-j)$ and use $1+((a_j-1)\bmod3)$, replacing the entries at $\lfloor m/2\rfloor,\lfloor m/2\rfloor+1$ by $4,5$ respectively. Their distances are at least four and five. These entries separate the two periodic parts. All rules give shifts below $t$, with distinct values at positions one or two apart. Each copy contains a shift-one chord, proving connectivity three.
 
-\paragraph{Girth.} The three paths between $1$ and $6$ give a shortest cycle of length five in the core with the marks removed. A cycle avoiding the junctions stays inside one copy since the entrance joins are bridges after deleting the junctions. Using a whole chain costs more than five edges. Two neighbours of a fixed junction have distance at least three away from the junctions. Within a chain this follows from the shifts. Distinct chains have disjoint old endpoints, and the ordinary exit shares no junction with a port of its copy. Going between copies uses a join at the entrances. Finally no nonjunction vertex sees two junctions. These facts exclude triangles and squares.
+The core with the marks removed contains three internally disjoint paths of lengths $2,3,3$ between $1$ and $6$, and a tail. It has girth five. Every chain with at least two ports has at least three edges, and an alternative path between its old ends inside the piece has at least two edges. For a one-port chain, possible only on $23$, the old ends have no common neighbour outside the chain. A cycle avoiding junctions stays within one copy since the entrance joins are bridges after deleting the junctions.
 
-\paragraph{Connectivity.} Two chords cross if their ends alternate on $C$. Within a copy, $06$ crosses $38,47$ and $38$ crosses $14,25$. Every port lies strictly between the ends of a local chord in the order of the piece. Its junction lies outside the piece. Thus every port chord crosses a local chord. The copies assigned to $q_i$ occur immediately before and after it. A shift-two chord from either crosses every shift-two chord from the copies assigned to $q_{i+1}$: the two ports are followed in cyclic order by $q_{i+2},q_{i+3}$. Hence the crossing graph is connected.
-
-As in Wind \cite[Section 6]{wind}, deletion of two separating vertices would leave two nonempty open arcs of $C$ with no edge between them. Each arc has a chord incident to it by minimum degree. Chords on opposite closed arcs cannot cross, and a chord between the deleted vertices would cross nothing. This contradicts connectivity of the crossing graph. A single deletion leaves a spanning path. Degree-three vertices give the matching upper bound on connectivity.
+Two neighbours of a junction have distance at least three away from the junctions. On the same chain this follows from distinct shifts at distance one or two. Different chains have disjoint old endpoints, and the ordinary exit shares no junction with a port of its copy. Going between copies uses a join at the entrances. Finally no nonjunction vertex sees two junctions. These observations exclude all triangles and squares.
 \end{proof}
 
-\paragraph{Verification.} The proof above uses no computer search. The accompanying Lean development checks the local incidence implications and the ring count in the unit-shift construction. Translating a graph cycle into those incidences, the equality witness and the variable-shift construction are written arguments.
+\section{Degrees three and four}\label{bounded}
+The large degrees arise because many ports have the same destination. We give each port a distinct destination and use the parity of a cut to detect changes. The auxiliary graph below has one vertex per group of pieces. Its edges correspond to individual edges between groups.
 
-\paragraph{Provenance.} The research and exposition were primarily generated by AI. The checks described here are computational or model-based. No human verification, complete formal proof certification or peer review is claimed.
+\begin{lemma}\label{slots}
+Let $g\ge3$, $d\ge2$, $B=\sum_{i=0}^{g}d^i$, and $M>6dB+2$ be even. In a simple graph of girth at least $g$ on $M$ groups, give the groups two lists of labelled slots, each slot owned by a group. Suppose both lists have the same size, at least $M/2-1$, and the degree plus the total number of slots at each group is at most $d$. There is a bijection between the lists such that adding an edge between the owners of each matched pair preserves simplicity and girth at least $g$.
+\end{lemma}
+\begin{proof}
+Take a largest admissible partial matching. Suppose slots remain at $u,v$ in opposite lists. All unmatched slots of the second list have owners within distance $g-2$ of $u$ in the current graph, or we could add one pair. Thus at most $dB$ slots in this list remain. More than $2dB$ edges have been matched, and at most $2dB$ can meet the union of the radius-$g$ balls of $u,v$. Choose a matched edge $ab$ outside both balls, with $a$ on the first side.
 
-The \href{https://github.com/macklpgr/second-cycle-gap/tree/v1}{versioned supplement} contains the code, auxiliary Lean proofs and reproduction instructions.
+Remove $ab$ and pair the slots by $ub,av$. These give neither a loop nor a repeated edge, even when $u=v$. A short cycle using just one new edge is excluded by distance. One using both either contains an old path between the two distant sets $\{u,v\}$ and $\{a,b\}$ or uses an old path from $a$ to $b$ other than $ab$. Such a path has length at least $g-1$. This larger matching is a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{degree}]
+Set
+\[
+ R=r+1,\quad t=12R+3,\quad g=10r+1,\quad d=5t,\quad
+ B=\sum_{i=0}^{g}d^i,\quad M=6dB+4.
+\]
+Start with a cycle on $M$ groups, add a diameter and complete a perfect matching by pairing the two open semicircles using Lemma~\ref{slots}. The diameter alone preserves the girth bound since $M/2\ge g$. Each new chord crosses the diameter, so the graph is $3$-connected by Lemma~\ref{crossing}. Add $2t-3$ further perfect matchings between equal halves by the same lemma. This gives a simple $3$-connected $2t$-regular graph of girth at least $g$. Orient an Euler tour in order of travel.
+
+\paragraph{The vertices in a group.}
+Make one junction $q_i$ per visit of the Euler tour to a group, numbering the $t$ visits in any order from $1$ to $t$ within each group. Each junction has an arriving piece and a departing piece.
+\begin{itemize}
+\item At each of $q_{t-1},q_t$ take two large pieces $A$, joining each $8$ to its junction. Give each chain $R$ ports. In just one large piece of the entire graph move one port from $45$ to $23$, so just one $45$ chain has $r$ ports. The vertices $0$ are available for the tour links.
+\item At $q_i$ for $1\le i\le t-2$ take two singleton pieces and join each to $q_i$. Join the first also to $q_{i+1}$ and the second to $q_{i+2}$. Each singleton is available for its tour link.
+\end{itemize}
+
+For each tour edge join the available vertex of the departing piece to that of the next arriving piece. At most $4M$ of the $tM$ tour links touch a large piece. Subdivide exactly $(t-4)M$ links having two singleton ends, once each. Place each new vertex $w$ in the group of its departing end. Every link still has exactly one edge between groups.
+
+Match the $12RM$ ports bijectively to the $(t-4)M$ subdivision vertices and the $M$ junctions named $q_1$, using Lemma~\ref{slots} on the groups. Each group has $2t$ tour incidences, $12R$ ports, at most $t$ departing subdivisions and one $q_1$, so the bound $d$ holds. Every intergroup edge now has its own unordered pair of groups. The graph on groups still has girth at least $g$.
+
+The prescribed cycle $C$ follows the tour through distinct junctions, using the assigned edges from the singletons, both edges along each subdivided link and the path $P$ in each large piece. The graph is simple. Junctions $q_1,q_2,q_t$ have degree three and the others degree four. Old vertex $4$ has degree four in each large piece. All other vertices have degree three. The order is
+\[
+ n=M\big[t+2(t-2)+4(9+3R)+t-4\big]=(60R+40)M.
+\]
+
+\paragraph{Counting changes.}
+Consider a cycle $D$ missing at most $r$ vertices. All large pieces are met. Let $s$ count omitted singleton pieces. For each met piece let $k$ count its selected edges to junctions or from its ports to vertices $w$. Its only other possible boundary edge is its end of a tour link. Since $D$ meets both sides, $k\ge1$, and $k\ge2$ if that tour incidence is absent.
+
+Write $E=\sum(k-1)$ over the $2tM-s$ met pieces and $E_A$ for the contribution of the large pieces. Let $p$ count selected port edges to vertices $w$ and $P_*$ all selected port edges. Junction capacity gives $E\le s+p$. Each $w$ using its port edge drops exactly one of its two tour edges, each towards a singleton. The $p$ affected singletons are distinct, since each has only one tour incidence. At least $p-s$ are present and contribute to $E$, giving $E_A\le E-(p-s)\le2s$.
+
+A large piece with $k=1$ using a port is traversed from $0$ to that port, losing a vertex by Lemma~\ref{piece}. At most $r-s$ such pieces occur. For $k\ge2$ we have $k\le2(k-1)$. Hence
+\[
+ p\le P_*\le r-s+2E_A\le4r.
+\]
+Charge each missing intergroup tour edge to a distinct piece that is absent or contributes to $E$. For a subdivided link take its arriving singleton, and for an unsubdivided link take either end. The number of intergroup edges changed from $C$ is thus at most
+\[
+ P_*+s+E\le P_*+2s+p\le10r<g.
+\]
+By cut parity for $C$ and $D$ the changes have even degree at every group. A nonempty even subgraph of the simple group graph would contain a cycle of length at least $g$. Thus there are no changes between groups.
+
+All port edges are absent. All tour links are used in full, since a subdivision on a selected intergroup tour edge has only its other tour edge available. Every piece is met and junction capacity forces one junction edge per piece, two at every junction. In increasing order, $q_i$ must take the two pieces assigned to it, since the only other available neighbours are singletons already used by lower indices. Each large piece is traversed from $0$ to $8$. Lemma~\ref{sharp} leaves only $C$ and the unique alternative bypassing the shortened $45$ chain, which misses exactly $r$ vertices.
+
+\paragraph{Girth.}
+A cycle using intergroup edges projects to a nonempty closed trail on groups, hence has length at least $g$. Inside one group each subdivision vertex $w$ is a leaf and each large piece attaches by a single edge. The remaining part subdivides once each edge of the simple graph on junctions with pairs $i,i+1$ and $i,i+2$ for $1\le i\le t-2$. Its cycles have length at least six. The large pieces have girth five as in Theorem~\ref{strong}.
+
+\paragraph{Connectivity.}
+Each group induces a connected graph. After deleting at most two vertices call their groups damaged. The intact groups remain connected together by $3$-connectivity on groups. If $j\in\{1,2\}$ vertices were deleted within one group, we show that every component left within it has at least $3-j$ intergroup edges incident to surviving vertices there. Their other ends are in distinct groups, of which at most $2-j$ are damaged. Thus the component reaches an intact group.
+
+At a junction there are at least three routes to distinct intergroup edges, disjoint apart from the junction itself. Each adjacent singleton leads to its tour incidence directly or through its departing subdivision. Each adjacent large piece gives a route through the piece to $0$. At $q_1$ also count the incident port edge. At least $3-j$ routes survive. A component containing a subdivision has two intergroup incidences there. One containing a singleton but neither a junction nor a subdivision requires both adjacent junctions deleted. Its own tour incidence then goes directly to another group.
+
+It remains to treat a component contained in one large piece. Deleting at most one vertex of the piece leaves it connected, since the prescribed path has a chord across each internal vertex. There are then at least two surviving ports. If two vertices of the piece were deleted, its junction survives. Temporarily adjoin a vertex adjacent to $0,8$ and all ports. The path $P$ closes to a Hamilton cycle and the new graph is $3$-connected by Lemma~\ref{crossing} and the local crossing observations. Thus each surviving component of the piece contains $0,8$ or a port. Vertex $8$ would lead to the junction, so there is an intergroup edge at $0$ or at a port.
+
+This proves connectivity three. Since $d,g=O(r)$ we have $\log n=O(r\log r)$, giving gap $\Omega(\log n/\log\log n)$ along this sequence.
+\end{proof}
+
+\section{Logarithmic girth}\label{long}
+A different use of the marked core allows the shortest cycle to grow as well. All logarithms in this section have base two.
+
+\begin{theorem}\label{large}
+Let $y=y(G)$ tend to infinity with $y\le\log G$. For every sufficiently large odd integer $G$ there is a simple $3$-connected graph on $n$ vertices, with all degrees three or four, of girth exactly $G$, with
+\[
+ \log n=(1+o(1))G,\qquad
+ r=\left\lfloor\frac{G}{y\log G}\right\rfloor.
+\]
+Its two longest cycles are unique at their respective lengths $n$ and $n-r$.
+\end{theorem}
+For instance $y=\log\log G$ gives a gap asymptotic to
+$\log n/((\log\log n)(\log\log\log n))$. The proof uses two distances. Ordinary distance protects girth. A weighted distance on the graph of pieces controls the number of vertices lost by a change of traversal.
+
+\subsection*{Expanding the core}
+Before subdivision, preserve two properties from Lemma~\ref{piece}. A path from $0$ to $8$ using every mark is forced, even if omissions are allowed. On deleting any mark there is no spanning path from $0$ to either of its ends using every other mark.
+
+At $v=1$ or $6$ keep $0v$ and replace the two other edges $pv,vq$ by the unmarked path
+\[
+                    p,a,b,v,c,d,q .
+\]
+Here $a,b,c,d$ are fresh. Add the marks $ac,bd$. At $6$ take $p,v,q$ in designated order and replace that segment by $p,a,c,v,b,d,q$. At $1$ take $p$ to be the successor and $q$ the other neighbour besides $0$, initially $2$ and $4$ respectively. Replace the start $0,v,p$ by $0,v,b,d,c,a,p$. Each operation can be repeated. Neither site is incident to a mark.
+
+A path with ends outside $S=\{a,b,v,c,d\}$ using both new marks crosses its three-edge boundary exactly twice. The possibilities inside $S$, up to reversal, are
+\[
+\begin{array}{c|ccc}
+\text{interfaces}&a,d&a,v&d,v\\ \hline
+\text{traversal}&a,c,v,b,d&a,c,d,b,v&d,b,a,c,v .
+\end{array}
+\]
+Indeed for $a,d$ the marks leave $c,b$ to be connected through $v$. For $a,v$ both internal neighbours of $d$ are needed, and the last case follows by reflection. Contracting the traversal preserves both properties for old marks.
+
+Suppose instead that $ac$ is deleted and a spanning path from $0$ ends at $a$ or $c$ using $bd$. If one boundary edge is used, $a$ is an internal leaf of the graph on $S$ and the traversal has to be $a,b,d,c,v$ up to reversal. This uses $0v$ and misses the rest of the old vertices. If three are used, $d$ already uses $dq,db$, leaving $c$ only its neighbour $v$. This forces the entire path to be $0,v,c$. Reflection handles deletion of $bd$.
+
+The local crossing graph stays connected and the interior of every mark stays under a chord. At $6$ the new chords $ab,cd$ both cross $06$ and cover the new marks. At $1$ the chord $vq$ moves to $dq$, retaining its old crossings. The new chords $vc,ba$ cross $dq$, and $vc,dq$ cover $bd,ca$ respectively. The shift of the endpoint past new vertices does not uncover any old mark.
+
+Make $k=(G-5)/2$ expansions, $k_1=\lfloor k/2\rfloor$ at $1$ and $k_6=k-k_1$ at $6$. Removing the marks leaves the three paths and tail from Lemma~\ref{piece}, with the two longer paths each lengthened by two at the chosen end per expansion. The unmarked girth is $5+2k=G$. The unmarked distance from $4$ to $5$ is
+\[
+ \min(3+4k_1,3+4k_6,4+2k)\ge G-4,
+\]
+by going via $1$, via $6$, or through both and $0$.
+
+Give each mark $G$ ports except $45$, which gets $r+1$. In just one copy in the entire graph move one port from $45$ to $23$. Each large piece $A$ has
+$T=(2+2k)G+r+1$ ports. It has girth $G$ by the distance bound and $r\ge3$. The distance from $0$ to either $4$ or $8$ is greater than $r$. Indeed an unmarked route from $0$ must traverse a lengthened leg, and every marked chain has at least $r+1$ edges. The first port on the designated path is three edges from $0$.
+
+As in Lemma~\ref{piece}, no spanning path from $0$ ends at a port. A $0$--$8$ path losing at most $r$ vertices either uses all marks or skips only the shortened $45$ and visits every old vertex. By contracting the traversals above, Lemma~\ref{sharp} and the unique lifts in the table, there is just one alternative, in the exceptional copy.
+
+\subsection*{The ring and its weights}
+Put
+\[
+ B=\lfloor(\log y)/10\rfloor,\qquad b=2^{5B},\qquad n_0=b^2 .
+\]
+One template starts with $n_0$ consecutive triples $A,q_0,A$, both $8$ ends facing $q_0$. Follow these by rows indexed by $j=1,\ldots,L$. Row $j$ alternates $d_j,q_j,\ldots,q_j,d_j$ with $n_j$ junctions $q_j$ and $n_j+1$ vertices $d_j$. Every occurrence of a symbol denotes a separate piece, a singleton except for $A$. Use the following counts.
+\begin{itemize}
+\item Decrease the count by one at each of the first $3B$ steps.
+\item Increase $n_j$ by $\lfloor n_j/b\rfloor$ at each step, truncating the last increase at $2n_0T+3B$.
+\item Decrease by one for another $3B$ steps, ending with $n_L=2n_0T$.
+\end{itemize}
+The minimum count is at least $b^2/2$. Each untruncated increase multiplies it by at least $1+1/(2b)$, so $L=O(b\log G)$.
+
+Provide one auxiliary slot at each junction $q_j$ and a second at $z_j=n_{j+1}+1-n_j$ of them for $j<L$. Match these slots to one per $d_{j+1}$. At level $L$ match the $n_L$ single slots to the ports. The matches will be made across two lists of templates. Here $0\le z_j\le 2n_j/b$, and double junctions occur only at levels $3B$ through $L-3B-1$. Space them more than $2B$ positions apart and more than $2B$ from the ends of each row. This is possible since $B/b\to0$.
+
+Join consecutive pieces by ring edges using the designated ends of $A$. Set $h=4L+2$ and $u_j=3h/2-2j$, so $u_L=h+1$. Give incidences the signed weights below. Separately, contract each piece to a vertex of the indicated positive cost in the projection.
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+Piece & Ring incidences & Auxiliary incidences & Cost\\\midrule
+$A$ & $0$ at $0$, $u_0$ at $8$ & $-h$ & $h/2$\\
+$q_j$ & $-u_j$ & $u_j-1$ & $1$\\
+$d_j$ & $u_j$ & $-u_j-1$ & $1$\\\bottomrule
+\end{tabular}
+\end{center}
+Every edge has nonnegative total incidence weight. The length of a projected edge is the sum of its endpoint costs. Require weighted girth at least
+\[
+                  g=8hr+2=o(G),
+\]
+since $b\le\sqrt{y}$. The maximum projected degree $D=T+2$ satisfies $D\le4^{h/2}$ since even doubling the counts requires at least $\log(2T)$ steps.
+
+Make two cyclic lists of $N=\lceil 2^{G+8G/B}\rceil$ templates each. Cut the first just before a $q_L$ and the second just before its first triple following a last row. Both cuts follow a $d_L$, so joining end to beginning into a single ring preserves the edge weight condition. Prescribe one auxiliary edge, the anchor, between the initial $q_L$ of the first list and the first port of the initial $A$ of the second. Its ends are antipodal in the cyclic order of projected pieces. Both arcs are long enough for both girth bounds. All other matches go between lists, separately for each type and direction, with equal sizes at least $N-1$ per side.
+
+\subsection*{Simultaneous control of two distances}
+Call every vertex labelled $4$ and every double junction special, even before completing the matchings. In addition to simplicity in both graphs and the two girth bounds, require that each simple path of at most $B$ actual edges contain at most two special vertices. We verify this extra condition first for the initial graph and throughout the matches from $q_j$ to $d_{j+1}$ with $0\le j\le B$, done first.
+
+Give singletons level $j$ as indexed. In each $A$ assign the vertex $0$ the level $c$ of its outside neighbour, using $L$ at both ends of a join of two zeros. Assign its vertices the minimum of $c$ and the internal distance to $\{4,8\}$. This agrees at $0$ and gives the anchored port level $L$, since $r>L+3$. Until the other port edges are added levels change by at most one per edge. A path of length at most $B$ through a double junction cannot reach an early match or a $4$, and cannot leave its row by the spacing rule. It sees no other double junction. To visit three vertices labelled $4$ it would have to enter and leave the middle piece through distinct boundary edges close to its $4$. Only the exit at $8$ is close enough.
+
+We need two ball estimates at every partial stage obeying our conditions. A projected ball of radius $g$ has fewer than $4^{g+1}$ vertices. Encode each outgoing edge by a distinct base-four string of length the cost of the departing vertex, possible by the degree bound. The concatenation along a walk decodes uniquely from its start and uses at most the length of the walk in digits. In the actual graph a ball of radius $G$ has at most
+\[
+       R=1+4G\,2^G(3/2)^{2(\lceil G/B\rceil+1)}=o(N)
+\]
+vertices. In the tree of simple paths of each fixed length at most $G$, there are at most four first choices and then two choices except at special vertices, where there are at most three. Split a path into runs of at most $B$ vertices to bound the number of exceptions. The number of leaves is bounded by the maximum product of branching bounds along a path, by repeatedly choosing a child with the most descendants at the target depth. Also $D4^{g+1}=o(N)$.
+
+For the later matches call a slot near if its actual vertex is within distance $B$ of any special vertex. On each side the fraction of near slots among all slots of the current matching is $o(1)$ uniformly during its construction.
+\begin{itemize}
+\item Complete the remaining consecutive-level matches first. For $j>B$ no $4$ is close enough. Relevant double junctions have levels in $[j-B,j+1+B]$. In this interval all counts are at most $2n_j$ for large $G$ by the step ratios. Thus there are $O(NB n_j/b)$ relevant double junctions. Each radius-$B$ ball contains $O(3^B)$ vertices by maximum degree four, with at most two slots per vertex. The fraction is $O(B3^B/b)=o(1)$.
+\item Complete both directions of the port matches last. A double junction is more than $B$ edges from every final junction and every large piece. Before any newly added port edge could help, the path would already have to reach one of these. The level bound rules this out, since entry into a piece from a singleton is only from level $0,1$ or $L$. Thus only the $4n_0N$ vertices labelled $4$ contribute. The fraction is $O(3^B/T)=o(1)$.
+\end{itemize}
+
+Take a largest partial matching of the current type and direction preserving the conditions, with earlier matches fixed. For early matches omit the near test below. If more than a quarter of the slots remain unmatched, choose an unmatched first slot outside the near set. On the other side avoid the projected radius-$g$ ball and the actual radius-$G$ ball about its owners. These exclude at most $D4^{g+1}+2R=o(N)$ slots, so an edge can be added. It preserves both girths. Any new short path containing three special vertices could be trimmed to have special ends and still contain the new edge, impossible since one endpoint was far from every special vertex.
+
+Otherwise let $x,y$ be unmatched slots on opposite sides, if any. Choose a matched pair $a,b'$ in side order with both ends outside the balls in both metrics about both $x,y$, and neither end near. The estimates above leave such a pair. Replace it by $xb',ay$. As in Lemma~\ref{slots}, a short cycle using just one new edge contradicts distance. One using both would require an old path between the distant sets, or an alternative path from $a$ to $b'$. In each metric the latter has length at least the girth threshold minus the deleted length, and each new edge has that same deleted length. Simplicity is preserved. A new short path trimmed between special ends cannot use just one new edge. If it uses both, the portions at the two special ends must lead to $x,y$ since $a,b'$ were far from all special vertices. Its middle portion would have length at least $G-1>B$. This again enlarges the matching, proving completion.
+
+\subsection*{Excluding other long cycles}
+Follow the designated paths around the ring to get a Hamilton cycle. The degrees are three or four. Every auxiliary chord other than the anchor crosses it, since both anchor slots are single and no port precedes the anchored port in its list. Every port chord crosses a local chord. The internal crossing graphs are connected, so Lemma~\ref{crossing} gives connectivity three.
+
+Consider a cycle missing at most $r$ vertices. It meets more than one piece. Call a dropped ring edge or a used auxiliary edge a change. The sum of the weights of their incidences is nonnegative. A fully visited singleton with a change contributes at most $-1$, since each dropped edge is replaced at a loss of one. In a fully visited $A$ let $a,b'$ indicate the dropped edges at $0,8$ and $m$ count used ports. The contribution is $b'u_0-hm$, and $2-a-b'+m$ is positive and even. With a change and $b'=0$ we have $m\ge1$. With $a=b'=1$ we have $m\ge2$. For $a=0,b'=1$ the case $m=1$ would give a spanning path from $0$ to a port, so $m\ge3$. Thus every fully visited piece with a change contributes at most the negative of its cost.
+
+In any piece the positive weights sum to at most $3h$. Changed edges form an even subgraph of the projection by cut parity. If nonempty it contains a cycle whose vertices have total cost at least $g/2$. At most $r$ pieces are incompletely visited, each worsening its bound by at most $3h+h/2$. Hence the total contribution is at most
+\[
+                         -g/2+4hr=-1,
+\]
+a contradiction. With no boundary changes, the unique alternative is the traversal omitting the shortened $45$ chain. The surviving unmarked cycle ensures girth exactly $G$. Each template has order polynomial in $G$, giving $\log n=G+O(G/B+\log G)$. This proves Theorem~\ref{large}.\hfill$\square$
+
+\paragraph{Verification.} The constructions have written proofs independent of computer search. Lean checks the finite path implications on the nine-vertex core, an incidence formulation of the uniform unit-shift ring in Corollary~\ref{uniform}, and selected counting inequalities. The translation from cycles to the incidence hypotheses, the connectivity arguments and the existence and assembly of the graphs are not formalized. Python checks explicit finite examples, including the thresholds in Theorem~\ref{strong} for $2\le r\le10$, and checks the local expansions in Section~\ref{long}.
+
+\paragraph{Provenance.} The research and exposition were primarily generated by AI. The asymmetric ring and the constructions with degrees three and four originated in the earlier Codex research. In reviewing version 1, Claude Opus 5.6 suggested using shift-one chords to prove connectivity, separating the uniqueness and girth thresholds, applying the previous long-chain shift rule at nine ports, and varying the number of junctions at fixed gap in the uniform construction. Codex checked these suggestions, extended the short-chain rules, derived the strengthened uniqueness statements, refined the girth parameters and ran the reported tests. No human verification, complete formal proof certification or peer review is claimed.
+
+The \href{https://github.com/macklpgr/second-cycle-gap/tree/v2}{versioned supplement} contains the code, auxiliary Lean proofs and reproduction instructions.
 
 \begin{thebibliography}{9}
 \bibitem{gkn} A. Girão, T. Kittipassorn and B. Narayanan, \href{https://arxiv.org/abs/1709.04895}{Long cycles in Hamiltonian graphs}, arXiv:1709.04895.

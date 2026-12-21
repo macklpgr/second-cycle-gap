@@ -358,10 +358,10 @@ theorem propagate {r i j : Nat} {qs : List Junction}
       omega
 
 /-- Main certificate. Even under relaxed cycle constraints, fewer than r
-missed vertices on the r-junction ring force every selected edge bit
+missed vertices on a ring of at least r junctions force every selected edge bit
 to agree with the designated Hamiltonian cycle. Junction losses are
 omitted from the budget, and only a capacity bound is used at each one. -/
-theorem ring {r transfers : Nat} {qs : List Junction} (size : qs.length = r)
+theorem ring {r transfers : Nat} {qs : List Junction} (size : r ≤ qs.length)
     (cycle : fits r transfers transfers qs) (near : losses qs < r) :
     ∀ q ∈ qs, q.designated := by
   obtain ⟨same,cost⟩ := (propagate cycle near).2 rfl

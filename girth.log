@@ -1,0 +1,17 @@
+k1 0 k6 0 girth 5 distance 4 to 5 3 crossing chords 5 marked paths checked True
+k1 0 k6 1 girth 7 distance 4 to 5 3 crossing chords 7 marked paths checked True
+k1 1 k6 1 girth 9 distance 4 to 5 7 crossing chords 9 marked paths checked True
+k1 1 k6 2 girth 11 distance 4 to 5 7 crossing chords 11 marked paths checked True
+k1 2 k6 2 girth 13 distance 4 to 5 11 crossing chords 13 marked paths checked True
+k1 2 k6 3 girth 15 distance 4 to 5 11 crossing chords 15 marked paths checked True
+k1 3 k6 3 girth 17 distance 4 to 5 15 crossing chords 17 marked paths checked True
+k1 3 k6 4 girth 19 distance 4 to 5 15 crossing chords 19 marked paths checked True
+k1 4 k6 4 girth 21 distance 4 to 5 19 crossing chords 21 marked paths checked True
+k1 4 k6 5 girth 23 distance 4 to 5 19 crossing chords 23 marked paths checked False
+k1 5 k6 5 girth 25 distance 4 to 5 23 crossing chords 25 marked paths checked False
+k1 5 k6 6 girth 27 distance 4 to 5 23 crossing chords 27 marked paths checked False
+k1 6 k6 6 girth 29 distance 4 to 5 27 crossing chords 29 marked paths checked False
+k1 10 k6 10 girth 45 distance 4 to 5 43 crossing chords 45 marked paths checked False
+k1 12 k6 13 girth 55 distance 4 to 5 51 crossing chords 55 marked paths checked False
+k1 25 k6 25 girth 105 distance 4 to 5 103 crossing chords 105 marked paths checked False
+k1 50 k6 50 girth 205 distance 4 to 5 203 crossing chords 205 marked paths checked False
