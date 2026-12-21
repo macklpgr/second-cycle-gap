@@ -1,0 +1,4 @@
+'CycleCounts.spacing' depends on axioms: [propext, Quot.sound]
+'CycleCounts.fits' depends on axioms: [propext, Quot.sound]
+'CycleCounts.admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleCounts.exact_matches' depends on axioms: [propext, Classical.choice, Quot.sound]

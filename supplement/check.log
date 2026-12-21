@@ -1,0 +1,11 @@
+Chain tests 5012
+Checked both constructions through K = 1
+Checked both constructions through K = 2
+Checked both constructions through K = 3
+n = 257 counts (3, 0, 5, 1, 0, 4)
+n = 258 counts (3, 0, 5, 1, 0, 4)
+n = 186 counts (1, 2, 0, 0, 7)
+n = 187 counts (1, 2, 0, 0, 7)
+n = 166 counts (2, 0, 1, 0, 3)
+n = 167 counts (2, 0, 1, 0, 3)
+Whole-graph tests 98

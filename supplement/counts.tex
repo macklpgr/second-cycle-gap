@@ -1,0 +1,87 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm,top=27mm,bottom=28mm,headheight=15pt,headsep=6mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage{amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,microtype}
+\usepackage[unicode=true,colorlinks=true,bookmarksopen=true]{hyperref}
+\definecolor{ink}{HTML}{242424}
+\definecolor{grayhead}{HTML}{494949}
+\hypersetup{pdftitle={Prescribing the numbers of near-spanning cycles},pdfauthor={Mack Grenfell},linkcolor=ink,citecolor=ink,urlcolor=ink}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\color{grayhead}\small\itshape Prescribing the numbers of near-spanning cycles}
+\fancyhead[R]{\color{grayhead}\small\thepage}
+\fancypagestyle{first}{\fancyhf{}\fancyfoot[C]{\small\thepage}}
+\newtheorem*{theorem}{Theorem}
+\newtheorem*{lemma}{Lemma}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.25em}
+\widowpenalty=8000\clubpenalty=8000\raggedbottom
+\linespread{1.032}
+\begin{document}
+\thispagestyle{first}
+\begin{center}
+{\LARGE\bfseries Prescribing the numbers of near-spanning cycles\par}
+\vspace{9pt}Mack Grenfell\par
+\vspace{3pt}{\small 21 December 2026 \quad Supplement to \emph{A square-root gap between the two longest cycles}, v2}
+\end{center}
+
+\noindent In sufficiently large Hamiltonian graphs the counts at $n,n-1,\ldots,n-K$ can be prescribed independently, subject only to a positive first count. We distinguish simple cycles by their undirected edge sets.
+
+\begin{theorem}
+Let $K\ge1$ and let $c_0,\ldots,c_K$ be nonnegative integers with $c_0\ge1$. Put
+\[
+ N=\max\{45,(K+2)(3K+11)\},\qquad M=\sum_{j=0}^K c_j-1.
+\]
+For every $n\ge N+M(K+1)+3$ there is a simple $n$-vertex graph with minimum degree and vertex connectivity three having exactly $c_j$ cycles of length $n-j$ for each $0\le j\le K$. If all counts are zero or one, $n\ge N+1$ suffices.
+\end{theorem}
+
+For example, every $n\ge257$ admits the counts $(3,0,5,1,0,4)$ at lengths $n$ down to $n-5$. For zero-or-one counts, the window of independently prescribed lengths can grow as $(1/\sqrt{3}-o(1))\sqrt n$.
+
+\section*{Changing a single chain}
+Use the first construction in the proof of Theorem~1 of \cite{gap}, with $r=K+1$. Its only cycle of length at least $n-K$ is the designated Hamilton cycle $C$. There are $t=K+2$ disjoint blocks and $t$ independent junctions. Edges leaving a block go to junctions. Every block contains more than $K$ vertices.
+
+Put all $n-N$ extra vertices on one $45$ chain. Its $m=K+1+n-N$ internal vertices, called ports, occur in order $p_1,\ldots,p_m$ on $C$. Beyond the path edges each port has just one incident edge, to the same junction $q$ outside the block. Add any chords between ports. The minimum degree remains three since vertices of degree three in other blocks are unchanged. Connectivity cannot decrease and is at most the minimum degree.
+
+\begin{lemma}
+Cycles missing at most $K$ vertices correspond bijectively to simple $p_1$--$p_m$ paths in the augmented port graph missing at most $K$ ports. The numbers missed agree.
+\end{lemma}
+\begin{proof}
+Let $D$ be such a cycle. It meets every block, so at least two of its edges leave each block. The junctions have total capacity $2t$, forcing equality in each block. The two edges of one block cannot lead to the same junction, since $D$ would then close within that block and the junction.
+
+The cycle meets the ports since $m>K$. At most one used edge joins them to $q$. The only other possible boundary edges are the two edges to the old ends of the chain. By parity exactly two edges cross this cut. Thus the trace on the ports is one path, possibly a single vertex, using at least one ordinary end.
+
+Starting at that end, replace the trace by the full chain. If it exited to $q$, use the edge to $q$ from the far port instead. This gives a simple cycle in the original graph at least as long as $D$, so it must be $C$. But $C$ uses no port edge to $q$. Hence $D$ uses both ordinary ends and agrees with $C$ outside the ports. Conversely any indicated path replaces the chain on $C$, proving the bijection.
+\end{proof}
+
+\newpage
+\section*{Choosing the counts}
+For the zero-or-one assertion take $m\ge K+2$. Add the edge $p_1p_{j+2}$ for each positive $j$ with $c_j=1$. A path to $p_m$ is straight after its first step, as the only chords touch its starting vertex. Its loss is zero on the original path and $j$ for the chord indexed by $j$. This includes a possible direct edge to $p_m$.
+
+In the general case remove one occurrence of zero from the list in which $j$ occurs $c_j$ times. Write the remaining list as $d_1,\ldots,d_M$. If $M=0$, the original graph suffices for $n\ge N$. Otherwise $m\ge 3+(M+1)(K+1)$. For $1\le i\le M$ put
+\[
+ x_i=3+i(K+1),\qquad y_i=x_i+d_i+1,
+\]
+and add $p_1p_{x_i}$ and $p_2p_{y_i}$. The indices satisfy
+\[
+ x_i<y_i\le x_i+K+1=x_{i+1}\quad(i<M),\qquad y_M\le m.
+\]
+Even if $y_i=x_{i+1}$, the two chords at this port have different other ends.
+
+Consider a path from $p_1$ to $p_m$ missing at most $K$ ports. The $K+1$ ports strictly between $p_2$ and $p_{x_1}$ have degree two in the port graph. At least one occurs and neither endpoint of the path is among them. The entire segment from $p_2$ to $p_{x_1}$ is therefore forced. A path beginning $p_1p_2$ must continue straight to $p_m$.
+
+Otherwise the first step goes to $p_{x_i}$. After $p_2$ the path has to ascend directly to $p_m$ from whichever port it visits next, since all chords meet $p_1$ or $p_2$. This next port cannot be $p_3$, as then the path would revisit $p_{x_i}$. Thus $p_3$ immediately precedes $p_2$. Before reaching $p_2$ the path must descend along the original chain from $p_{x_i}$. Its complete order is
+\[
+ p_1,\ p_{x_i},\ p_{x_i-1},\ldots,p_2,\ p_{y_j},\ p_{y_j+1},\ldots,p_m,
+\]
+where the last interval is a singleton if $y_j=m$. Simplicity and the loss bound give
+\[
+ x_i<y_j\le x_i+K+1.
+\]
+The intervals $(x_i,x_i+K+1]$ are disjoint, so $j=i$. Conversely each $i$ gives exactly one such path, missing $d_i$ vertices. Distinct first chords distinguish paths even when losses coincide. With the straight path this gives exactly the prescribed counts. \hfill$\square$
+
+\paragraph{Checks and attribution.} Codex developed this argument and the checks. Claude Opus 5.6 reviewed the proof and suggested the spacing $K+1$. Lean checks the index arithmetic and the selection of matching indices. The graph argument is a written proof. The supplement is primarily AI-generated and has no recorded human mathematical verification or peer review.
+
+\begin{thebibliography}{1}
+\bibitem{gap} M. Grenfell, \emph{A square-root gap between the two longest cycles}, version 2, 21 December 2026, \href{https://hexagonmath.org/abs/2612.05627v1}{hexagon:2612.05627v1}, Theorem 1 and Section 3.
+\end{thebibliography}
+\end{document}
