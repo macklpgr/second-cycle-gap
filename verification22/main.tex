@@ -1,0 +1,290 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm,top=27mm,bottom=28mm,headheight=15pt,headsep=6mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage{amsmath,amssymb,booktabs,fancyhdr,xcolor,microtype,tikz}
+\usepackage[unicode=true,colorlinks=true,bookmarksopen=true]{hyperref}
+\definecolor{ink}{HTML}{242424}
+\definecolor{head}{HTML}{494949}
+\hypersetup{pdftitle={Counting the longest alternative cycles},
+ pdfauthor={Mack Grenfell (contributor), OpenAI Codex (AI research and exposition)},
+ pdfsubject={Supplement to A square-root gap between the two longest cycles, version 2},
+ linkcolor=ink,citecolor=ink,urlcolor=ink}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\small\color{head}\itshape Counting the longest alternative cycles}
+\fancyhead[R]{\small\color{head}\thepage}
+\fancypagestyle{first}{\fancyhf{}\fancyfoot[C]{\small\thepage}}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.035}\raggedbottom
+\widowpenalty=8000\clubpenalty=8000
+\newcommand{\sectiontitle}[1]{\section*{\color{ink}#1}\addcontentsline{toc}{section}{#1}}
+\newcommand{\lead}[1]{\par\medskip\noindent{\color{ink}\bfseries #1.}\enspace}
+\newcommand{\ind}[1]{\bigl[#1\bigr]}
+\newcommand{\code}[1]{\ensuremath{\mathsf{#1}}}
+\newcommand{\word}[1]{\ensuremath{\mathrm{#1}}}
+\newcommand{\done}{\hfill$\square$}
+\begin{document}
+\thispagestyle{first}
+\pdfbookmark[1]{The ring and the counting theorem}{ring}
+\begin{center}
+{\fontsize{23}{27}\selectfont Counting the longest alternative cycles\par}
+\vspace{9pt}Mack Grenfell\par
+\vspace{3pt}{\small 22 December 2026 \quad Supplement to \emph{A square-root gap between the two longest cycles}, v2}
+\end{center}
+
+\noindent The first ring in \cite[Theorem~1]{gap} has a unique Hamilton cycle $C$. How many cycles attain the next length? At orders $45$, $68$ and $100$ the answers are $621$, $9\,812$ and $75\,025$. Cycles are simple and counted by undirected edge set. Their \emph{loss} is the number of omitted vertices.
+
+The ring was built for \href{https://arxiv.org/abs/1709.04895v2}{Conjecture~4.1 of Girão, Kittipassorn and Narayanan} on the gap after a Hamilton cycle. The earlier supplement, \emph{Prescribing the numbers of near-spanning cycles}, adds chords to realize chosen counts. Here we compute the multiplicity already present in the ring, including its dependence on where extra vertices are placed.
+
+\lead{The ring}
+Fix an integer $s\ge2$. Use $t=s+1$ junctions $q_i$ with indices modulo $t$. Between $q_i$ and $q_{i+1}$ put a vertex $u_i$ and then a fresh copy of the path $0,1,\ldots,8$. Add the five chords $06,14,25,38,47$ within the copy. Replace $23,45,78$ by chains. Their respective numbers of internal vertices (ports) satisfy
+\[
+             a_i\ge\max(1,s-2),\qquad b_i\ge s,\qquad c=s-1.
+\]
+The subdivided copy with its chords is the \emph{piece}. Together with $u_i$ it forms block $i$. Following $q_i,u_i,0,\ldots,8,q_{i+1}$ in each block, including every port in order, gives $C$. Also join $u_i$ to $q_{i+1}$ and every port of block $i$ to $q_{i+2}$. There are no other edges.
+
+\begin{center}
+\begin{tikzpicture}[x=1.36cm,y=1cm,line cap=round,font=\small]
+\foreach \k/\x in {0/0,1/1,2/2,3/3.38,4/4.38,5/5.76,6/6.76,7/7.76,8/9.14}
+  \coordinate (v\k) at (\x,0);
+\draw (v0) .. controls +(1,1.45) and +(-1,1.45) .. (v6);
+\draw (v3) .. controls +(1,1.05) and +(-1,1.05) .. (v8);
+\draw (v1) .. controls +(.5,-.96) and +(-.5,-.96) .. (v4);
+\draw (v2) .. controls +(.8,-1.5) and +(-.8,-1.5) .. (v5);
+\draw (v4) .. controls +(.5,-.96) and +(-.5,-.96) .. (v7);
+\foreach \a/\b in {0/1,1/2,3/4,5/6,6/7}\draw[line width=1pt](v\a)--(v\b);
+\foreach \a/\b/\m in {2/3/a_i,4/5/b_i,7/8/c}{
+ \draw[densely dashed,line width=1pt] (v\a)--(v\b);
+ \path (v\a)--node[above=1pt,fill=white,inner sep=1pt]{$\m$}(v\b);}
+\foreach \k in {0,...,8}\node[draw,circle,fill=white,inner sep=0pt,minimum size=14pt] at (v\k){\k};
+\end{tikzpicture}
+
+{\small Each dashed segment contains the indicated number of ports. The thin arcs are chords.}
+\end{center}
+
+\lead{Counting theorem}
+The ring is simple, with minimum degree and vertex connectivity three. Its order is $n=\sum_i(11+a_i+b_i+c)$. The only cycle of loss below $s$ is $C$. With brackets denoting indicators, put
+\[
+ L_i=2+\ind{b_i=s}+2\ind{a_i=s-2},\qquad
+ F_i=10+2\ind{a_i=1}.
+\]
+The number $N$ of cycles of length $n-s$ is
+\begin{equation}\label{formula}
+ N=\sum_i L_i+\sum_i (F_{i+1}+5)\prod_{j\notin\{i,i+1\}}F_j .
+\end{equation}
+The first sum counts changes within a single block. The second counts changes of junctions. In particular $N>0$, so these are the longest alternatives.
+
+\vfill
+\noindent\footnotesize\textbf{Contribution and AI disclosure.} Mack Grenfell is the contributor. OpenAI Codex developed the count, checks and exposition from earlier AI-assisted work. This supplement is primarily AI-generated. No human mathematical verification, peer review or priority is claimed.
+\normalsize
+\newpage
+
+\sectiontitle{Paths inside one piece}
+\label{local}
+\noindent Suppress the ports to recover the nine old vertices. In a path with old endpoints each chain is either traversed completely or unused, since a port has degree two inside the piece. Denote the marks $23,45,78$ by $a,b,c$ in the tables. For a path omitting $r$ old vertices, add to $r$ the port count of each unused mark to obtain its loss.
+
+\lead{Ordinary exit}
+The following table groups all $24$ paths from $0$ to $8$. Each entry in a list gives $r$ for one path. The row with no omissions of marks gives the prescribed path.
+\begin{center}
+\begin{tabular}{@{}cl@{\hspace{14mm}}cl@{}}
+\toprule
+Unused & Missing old vertices & Unused & Missing old vertices\\
+\midrule
+None & $0$ & $a,b$ & $1,2,4,5$\\
+$a$ & $2,2,3$ & $a,c$ & $2,3$\\
+$b$ & $0,1,2$ & $b,c$ & $0,1,3,4$\\
+$c$ & $1,1,2$ & $a,b,c$ & $0,1,3,4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Only three rows can contribute loss $s$. Omitting $c$ gives $\word{06541238}$ and $\word{06745238}$. Omitting $b$ gives $\word{014325678}$ if $b_i=s$. Omitting $a$ gives $\word{0125478}$ and $\word{0145678}$ if $a_i=s-2$. All other alternatives cost more. This proves the count $L_i$ and the ordinary loss bound.
+
+\lead{Port exit}
+A path from $0$ or $8$ ending at a port uses that chain in a single terminal run. A second run would need another endpoint among its ports. Remove the run, leaving the old vertex $h$ from which it began. Delete the terminal mark from the core. In the remaining path let $M$ be the set of unused \emph{other} marks.
+
+For start $0$ retain $r+|M|\le1$ and for start $8$ retain $r+|M|=0$. These are necessary for loss at most one and zero respectively. For start $0$ there is no path with $(r,M)=(0,\varnothing)$. The table gives the other counts.
+\begin{center}
+\begin{tabular}{@{}ccrrrrr@{}}
+\toprule
+&&\multicolumn{4}{c}{Start $0$, by $(r,M)$}&Start $8$\\
+\cmidrule(lr){3-6}\cmidrule(l){7-7}
+Mark & $h$ & $(1,\varnothing)$ & $(0,\{a\})$ & $(0,\{b\})$ & $(0,\{c\})$ & $(0,\varnothing)$\\
+\midrule
+$23$ & 2 & 1&0&1&0&0\\
+$23$ & 3 & 2&0&1&0&1\\
+$45$ & 4 & 2&1&0&0&0\\
+$45$ & 5 & 2&1&0&0&2\\
+$78$ & 7 & 1&0&0&0&2\\
+$78$ & 8 & 2&0&1&0&0\\
+\midrule
+\multicolumn{2}{l}{Total}&10&2&3&0&5\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus no spanning port exit starts at $0$. Every qualifying path has spent its entire allowance before the terminal run, which must use all its ports and is unique. Since $b_i\ge2$, the one-loss count from $0$ is $F_i$. From $8$ there are five spanning exits.
+
+\lead{Checking the tables}
+For fixed ends $x,y$ begin with the word $x$. At its last digit $v\ne y$, append in turn each unused neighbour after deleting the terminal mark, if any. Stop at $y$ and tally the word by its missing digits and unused marks. If $x=y$ the singleton fails the budget. Each longer word has just one predecessor obtained by dropping its last digit, so the rule is exhaustive without repetition. The program \texttt{checks/counts.py} tries all ordered subsets of the seven possible intermediate digits independently.
+
+\newpage
+\sectiontitle{Equality in the junction count}
+\label{projection}
+\noindent A cycle of loss at most $s$ meets every piece, each of which has more than $s$ vertices. Each block needs two or more edges to junctions. The $t$ junctions supply at most $2t$ incidences, so all are used and every block contributes one path. Its ends go to distinct junctions or the cycle would close there. Replacing these paths by edges gives a connected cycle on the junctions. This uses the cyclic count of \cite[Theorem~2]{zhan} as in \cite[Section~3]{gap}.
+
+Write the two indices for block $i$ as $i+x_i,i+1+y_i$ with $x_i,y_i\in\{0,1\}$. The pair $10$ would repeat a junction. A present $u_i$ must use its edge to old $0$, since the block path meets the piece. With $u_i$ absent, the path must go from $8$ to a port. These facts give the complete list.
+\begin{center}
+\begin{tabular}{@{}ccll@{}}
+\toprule
+$x_i y_i$ & Ends & Minimum loss & Choices at this loss\\
+\midrule
+\code{00} & $i,i+1$   & Zero & Prescribed path\\
+\code{01} & $i,i+2$   & One & $F_i$ paths through $u_i$\\
+\code{11} & $i+1,i+2$ & One & $F_i$ through $u_i$, five without it\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Put $f_i=x_i+y_{i-1}$, the number of ends shifted forward from $q_i$. The degree at $q_i$ is $2-f_i+f_{i-1}=2$, so $f_i$ is constant. Value two costs at least $t>s$. Value zero gives only \code{00} blocks. The \hyperref[local]{path counts} give $C$ or one change of loss $s$ in $\sum_i L_i$ ways.
+
+At value one, $x_{i+1}=1-y_i$. Since \code{10} is impossible, a \code{00} is followed immediately by \code{11} and every \code{11} follows a \code{00}. For \code{11} at $i$, no projected edge passes the boundary from $i$ to $i+1$ on its specified forward arc of one or two steps. Only blocks $i-1$ and $i$ could do so. They end at $i$ and start at $i+1$, respectively. Two such boundaries would disconnect the cycle. There must be a \code{00} since $t$ changed blocks cost too much. Hence there is exactly one \code{00}. Its traversal is prescribed and all other blocks lose one vertex each.
+
+Rotate this \code{00} to block zero. The edges are $01$, $23$ and $(j,j+2)$ for $2\le j<t$ modulo $t$. The two chains stepping by two from $2,3$ end at $t,t+1$ in some order. Joining their starts and joining their ends gives one cycle, even when a chain is a singleton ($t=3$).
+\begin{center}
+\begin{tikzpicture}[x=2.45cm,y=1.04cm,font=\small,line cap=round]
+\draw[densely dashed,line width=.8pt] (0,1)--(3,1) (0,0)--(3,0);
+\draw[line width=1.2pt](0,1)--node[left=5pt]{\code{11}}(0,0);
+\draw[line width=1.2pt](3,1)--node[right=5pt]{\code{00}}(3,0);
+\foreach \x/\y/\q in {0/1/2,1/1/4,2/1/6,3/1/0,0/0/3,1/0/5,2/0/7,3/0/1}{
+ \node[draw,circle,fill=white,inner sep=0pt,minimum size=17pt] at (\x,\y) {$q_{\q}$};}
+\end{tikzpicture}
+
+{\small For $t=8$ the six dashed edges are the \code{01} blocks. The two solid edges close the cycle.}
+\end{center}
+With \code{00} at $i$ the next block has $F_{i+1}+5$ choices. Each remaining block $j$ independently has $F_j$ choices. The projection and each path can be recovered from the edge set by restricting to the labelled blocks. This proves \eqref{formula} without an orientation or rotation factor.
+
+\lead{Connectivity}
+The junctions at each block are distinct. Every vertex has a chord of $C$ and $u_i$ has degree three. Chords cross if their ends alternate on $C$. Within a piece $06$ crosses $38,47$ and $38$ crosses $14,25$. Each port chord from block $i$ crosses $06$ or $38$ there, as well as $u_iq_{i+1}$. It crosses every port chord from block $i+1$, since the two ports precede $q_{i+2},q_{i+3}$ in cyclic order. Thus the chord crossing graph is connected. A separating pair would leave two open arcs of $C$ with no edge between them. Each arc has an incident chord, and chords on opposite closed arcs cannot cross. This contradicts connectivity of the crossing graph \cite[Section~6]{wind}. One deletion leaves a spanning path.\done
+
+\newpage
+\sectiontitle{Counts and the deletion--contraction test}
+\noindent Taking every chain as short as possible gives order
+$n_0=\max\{45,(s+1)(3s+8)\}$. For $s\ge4$ the factors are $L_i=5$ and $F_i=10$, giving the base count
+\[
+                  N_0=(s+1)(5+15\cdot10^{s-1}).
+\]
+For $s=2,3$ one has $F_i=12$ and $L_i=3,5$ respectively. Lengthening one $45$ chain by any positive amount subtracts exactly one from $N_0$. Lengthening a $23$ chain can also change a port factor. Here each of the last two columns changes just one chain in one block, leaving all other chains at their shortest.
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$s$ & $n_0$ & $n_0-s$ & $N_0$ & Longer $23$ & Longer $45$\\
+\midrule
+2 & 45 & 43 & 621 & 563 & 620\\
+3 & 68 & 65 & $9\,812$ & $8\,706$ & $9\,811$\\
+4 & 100 & 96 & $75\,025$ & $75\,023$ & $75\,024$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{A counterexample on 45 vertices}
+Thomassen \cite{thom} asked whether every Hamiltonian graph of minimum degree at least three has an edge whose deletion and contraction both preserve Hamiltonicity. Wind \cite[Theorems~1 and~2]{wind} already disproved this, with stronger restrictions on degrees and girth. The graph in the first row has triangles and degree sequence $3^{39},4^3,7^3$. No minimality is asserted.
+
+In fact every ring here has the following Hamilton cycle counts. In $G/e$ identify the ends of $e$, suppress loops and keep one edge from each parallel class.
+\begin{center}
+\begin{tabular}{@{}lccr@{}}
+\toprule
+Choice of $e$ & Cycles in $G-e$ & Cycles in $G/e$ & Edges at order $45$\\
+\midrule
+On $C$ & 0 & 1 & 45\\
+Outside $C$ & 1 & 0 & 30\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Deletion follows from uniqueness. For contraction, lift the two edges incident to the merged vertex in any Hamilton cycle of $G/e$, choosing a preimage for each. Using the same end twice would give an $(n-1)$-cycle in $G$, impossible since $s\ge2$. With opposite ends, inserting $e$ gives a Hamilton cycle of $G$, necessarily $C$. Hence $e$ lies on $C$ and the contracted cycle is precisely its image. Conversely contracting any edge of $C$ produces that cycle. See \cite[Section~3.1.3]{gmz} and \cite[Proposition~3]{wind} for the equivalence.\done
+
+\lead{Whole-graph check}
+The three edge lists have $75,116,175$ edges. Following \cite[Section~7]{wind}, we process vertices in a fixed order. At each vertex we decide all edges to later vertices. Each processed vertex is omitted or has degree two. Until closure the chosen edges form paths, so it suffices to store the loss, saturated future vertices and pairs of open ends. At closure no other path may remain, and all untouched vertices must be omitted. Equal states have identical continuations. Adding their multiplicities counts each edge set once.
+
+The replay also rebuilds all $75$ deletions and $75$ contractions and counts with no cycle excluded. An independent Boolean test agrees on existence for every operation. The counts above follow from the proof without a solver assumption.
+
+\newpage
+\sectiontitle{Adding a fourth edge}
+\noindent The bounded-degree examples of \cite{gap} allow vertices of degree three. We ask here whether the rings counted above can attain \emph{minimum} degree four by adding edges while keeping every alternative at loss at least $s$.
+
+\lead{The three base graphs}
+Label vertices from zero along $C$, beginning at $q_0$. Vertex $1$ is $u_0$ and has degree three. For every nonedge incident with it the accompanying certificates give a cycle using the added edge, with loss below $s$. This includes edges to other block interiors. Each row counts one witness per addition.
+\begin{center}
+\begin{tabular}{@{}rrr@{\hspace{8mm}}*{4}{r@{\hspace{5mm}}}}
+\toprule
+&&&\multicolumn{4}{c}{Witnesses by loss}\\
+\cmidrule(r{4mm}){4-7}
+$s$ & Order & Additions & $0$ & $1$ & $2$ & $3$\\
+\midrule
+2 & 45 & 41 & 2 & 39 & --- & ---\\
+3 & 68 & 64 & 2 & 5 & 57 & ---\\
+4 & 100 & 96 & 4 & 7 & 11 & 74\\
+\bottomrule
+\end{tabular}
+\end{center}
+The checker tests that the added edge is the only new edge in each simple cycle and that each of the $n-4$ targets occurs once. Every supergraph on the same vertices of minimum degree four must contain one of these additions. Both $C$ and the witness persist under further additions. If a different Hamilton cycle is designated, $C$ itself is an alternative of loss zero.
+
+\lead{A local obstruction for all $s\ge3$}
+Suppose $a_0=s-2$ and $b_0=s$. All other blocks may have any permitted lengths. Any new edge from $u_0$ to its own piece or to any junction produces an alternative of loss below $s$. The existing neighbours are $q_0,q_1$ and old $0$. For old targets $1$ through $7$, take $q_0,u_0$, then the listed route, then $q_1$ and the rest of $C$. Expand every marked step in the indicated direction.
+\begin{center}
+\begin{tabular}{@{}clc@{\hspace{13mm}}clc@{}}
+\toprule
+Target & Route to $8$ & Loss & Target & Route to $8$ & Loss\\
+\midrule
+1 & $12345678$ & 1 & 5 & $543210678$ & 0\\
+2 & $2345678$ & 2 & 6 & $60125478$ & $s-1$\\
+3 & $321065478$ & 0 & 7 & $745601238$ & $s-1$\\
+4 & $45210678$ & $s-1$ &&&\\
+\bottomrule
+\end{tabular}
+\end{center}
+From a port on $23,45,78$ follow its chain towards $3,5,7$ respectively, and continue by $345210678$, $560123478$, $745601238$ respectively. Only the skipped ports on that chain are lost, at most $s-1$.
+
+For target $8$, take $q_0,u_0$, then $832106547$, all ports of $78$ from $7$ onwards, and exit at the last port to $q_2$. This is a spanning \code{01} traversal. Use the \hyperref[projection]{connected projection} with \code{00} at block $1$ and \code{11} at $2$. In every other changed block, including block $2$, enter via $u_i$ and follow the prescribed order up to the last port of $78$, exiting to $q_{i+2}$. Only $8$ is missed there. The total loss is $t-2=s-1$.
+
+For target $q_d$ with $2\le d<t$, start block zero at $q_d$ via $u_0$ and finish normally at $q_1$. Use these one-loss \code{01} traversals at $d-1,\ldots,t-2$ and go normally elsewhere. The path $d,1,\ldots,d-1$ joins the starts of two chains advancing by two from $d-1,d$ to $t-1,t$. The last ordinary edge joins their ends modulo $t$. The loss is $t-d<s$.\done
+
+\newpage
+\sectiontitle{Redesigning a block with three junctions}
+\noindent Fix distinct junctions $A,B,J$. A Hamilton cycle runs from $A$ to $B$ through $m$ internal vertices with no outside neighbours except these junctions. Allow arbitrary chords. Any other $A$--$B$ path on this segment omitting fewer than $s$ vertices would violate a gap of at least $s$ by substitution.
+
+At minimum degree four, removing $J$ leaves each internal vertex on at least one chord. In the ranges below \texttt{checks/redesign.cpp} finds that every such cover forces a forbidden path. A node is one call to the cover recursion.
+\begin{center}
+\begin{tabular}{@{}crrr@{}}
+\toprule
+$s$ & Interior sizes & Nodes at largest size & Nodes in range\\
+\midrule
+2 & $1$--$14$ & $83\,344$ & $114\,644$\\
+3 & $1$--$16$ & $20\,095$ & $30\,034$\\
+4 & $1$--$19$ & $35\,904$ & $54\,446$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Why the search suffices}
+Number the path $0,\ldots,m+1$. Postpone chords to $m+1$. In $0,\ldots,m$ mark every endpoint reachable from $0$ by a simple path missing fewer than $s$ vertices there. If such a path uses a chord and ends at $m$, appending $m+1$ rules out the branch. During this walk search, among the unvisited vertices at most $s$ can have fewer than two neighbours within the unvisited set plus the current end. Only omissions and one future end allow such a deficit.
+
+A marked uncovered internal vertex cannot use a chord to $m+1$. Branch on every possible partner for one such vertex in the prefix. If none needs branching, give every uncovered interior vertex its chord to $m+1$. This is safe because a forbidden path using one of these chords would have marked its penultimate vertex. A path can use just one final edge.
+
+We may assume an inclusion-minimal chord cover, since deleting redundant chords creates no paths. If a chord meets $0$ or a vertex with at least two chords, its other end must be internal and have no other chord. Otherwise we could remove it. A chord of span at most $s$ shortcuts too few vertices. Finally, chords $(x,y)$ and $(x+a,y+b)$ with $x<y$, $a,b>0$ and $a+b\le s+1$ have $x+a<y$ by the span test. Taking the first chord, going backwards to $x+a$ and taking the second loses $a+b-2<s$ vertices. These exclusions and their reversals preserve every possible minimal solution. Each step covers a new vertex. This proves completeness within the stated ranges.
+
+Larger blocks, a fourth junction and links between interiors lie outside this search. We certify all additions at $u_0$ only for the three base graphs.
+
+\begingroup\small
+\renewcommand{\refname}{\color{ink}References}\vspace{-4pt}
+\begin{thebibliography}{9}
+\addcontentsline{toc}{section}{References}
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{gap} M. Grenfell, \href{https://hexagonmath.org/abs/2612.05627v1}{\emph{A square-root gap between the two longest cycles}}, manuscript v2, 21 December 2026, Theorem~1 and Sections~2--3. Hexagon 2612.05627v1.
+\bibitem{zhan} X. Zhan, \href{https://arxiv.org/abs/2609.05468v1}{\emph{Hamiltonian graphs with prescribed minimum degree and no near-spanning cycles}}, arXiv:2609.05468v1, Theorem~2.
+\bibitem{wind} D. K. Wind, \href{https://arxiv.org/abs/2612.25268v1}{\emph{Counterexamples to Thomassen's conjecture on Hamiltonian edge deletion and contraction}}, arXiv:2612.25268v1, Proposition~3 and Sections~6--7.
+\bibitem{thom} C. Thomassen, \href{https://doi.org/10.1017/S0963548300002182}{\emph{On the number of Hamiltonian cycles in bipartite graphs}}, Combin. Probab. Comput. \textbf{5} (1996), 437--442.
+\bibitem{gmz} J. Goedgebeur, B. Meersman and C. T. Zamfirescu, \href{https://arxiv.org/abs/1812.05650v2}{\emph{Graphs with few Hamiltonian cycles}}, Math. Comp. \textbf{89} (2020), 965--991, Section~3.1.3.
+\end{thebibliography}
+\endgroup
+\end{document}

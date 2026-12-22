@@ -1,0 +1,38 @@
+Z3 5.3.2
+Direct cycle regression: 120 graphs of orders 5..9, seed 20261222
+Core: 24 ordinary routes and 20 terminal candidates
+Expanded pieces: s=2..9, max(1,s-2)<=a<=s+1, s<=b<=s+2
+Connected projections within the loss budget: t=3..9
+n=45 m=75 degrees={3: 39, 4: 3, 7: 3} connected after 990 pairs of deletions
+  loss counts=[1, 0, 621]
+  all 41 nonedges at label 1, witnesses by loss [2, 39]
+  Hamilton counts (delete, contract): 45 cycle edges (0,1), 30 chords (1,0)
+n=68 m=116 degrees={3: 60, 4: 4, 9: 4} connected after 2278 pairs of deletions
+  loss counts=[1, 0, 0, 9812]
+  all 64 nonedges at label 1, witnesses by loss [2, 5, 57]
+n=100 m=175 degrees={3: 90, 4: 5, 12: 5} connected after 4950 pairs of deletions
+  loss counts=[1, 0, 0, 0, 75025]
+  all 96 nonedges at label 1, witnesses by loss [4, 7, 11, 74]
+Other orders and padding conventions
+  23 s=2 n=46 counts=[1, 0, 563]
+  23 s=2 n=67 counts=[1, 0, 563]
+  23 s=3 n=69 counts=[1, 0, 0, 8706]
+  23 s=3 n=99 counts=[1, 0, 0, 8706]
+  23 s=4 n=101 counts=[1, 0, 0, 0, 75023]
+  23 s=4 n=137 counts=[1, 0, 0, 0, 75023]
+  base s=5 n=138 counts=[1, 0, 0, 0, 0, 900030]
+  23 s=5 n=139 counts=[1, 0, 0, 0, 0, 900028]
+  base s=6 n=182 counts=[1, 0, 0, 0, 0, 0, 10500035]
+  45 s=2 n=47 counts=[1, 0, 620]
+  45 s=3 n=70 counts=[1, 0, 0, 9811]
+  45 s=4 n=102 counts=[1, 0, 0, 0, 75024]
+  45 s=5 n=140 counts=[1, 0, 0, 0, 0, 900029]
+  mixed s=2 n=52 counts=[1, 0, 560]
+  mixed s=3 n=80 counts=[1, 0, 0, 7692]
+  mixed s=4 n=117 counts=[1, 0, 0, 0, 75016]
+Insertion proof: 1176 routes for s=3..16, base and padded
+Z3 agreed on 360 regression, 6 threshold and 150 operation decisions
+All requested checks passed.
+s=2 excluded m=1..14 nodes at m=14: 83344 total nodes: 114644
+s=3 excluded m=1..16 nodes at m=16: 20095 total nodes: 30034
+s=4 excluded m=1..19 nodes at m=19: 35904 total nodes: 54446
